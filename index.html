@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skygazer - Путівник нічним небом</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body id="top">
+
+    <input type="checkbox" id="night-mode" class="theme-checkbox">
+
+    <div class="site-wrap">
+
+        <div class="cosmic-bg" aria-hidden="true"></div>
+
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="#top" class="brand">
+                    <span class="brand-icon">✦</span>
+                    <span>Skygazer</span>
+                </a>
+
+                <ul class="nav-links">
+                    <li><a href="#moon">Фази Місяця</a></li>
+                    <li><a href="#seasons">Небо сезону</a></li>
+                    <li><a href="#pollution">Світлове забруднення</a></li>
+                    <li><a href="#stellarium">Карта неба</a></li>
+                </ul>
+
+                <label for="night-mode" class="theme-switch" title="Перемкнути астрономічний червоний режим">
+                    <span class="mode-off">🔴 Нічна тема</span>
+                    <span class="mode-on">🌌 Звичайна тема</span>
+                </label>
+            </div>
+        </nav>
+
+        <header class="banner">
+            <div class="banner-sky" aria-hidden="true">
+                <div class="stars stars-slow"></div>
+                <div class="stars stars-bright"></div>
+                <span class="meteor m1"></span>
+                <span class="meteor m2"></span>
+                <span class="meteor m3"></span>
+            </div>
+
+            <div class="container banner-content">
+                <h1>Skygazer</h1>
+                <p class="banner-slogan">Там, де згасає земне світло, починається безмежність.</p>
+                <p class="banner-sub">
+                    Дізнайся актуальну фазу Місяця, перевір сезонні сузір'я, оціни рівень
+                    світлового забруднення та досліджуй небосхил у реальному часі.
+                </p>
+                <div class="banner-actions">
+                    <a href="#moon" class="btn btn-primary">Перевірити Місяць</a>
+                    <a href="#seasons" class="btn btn-secondary">Що видно цього сезону</a>
+                </div>
+            </div>
+        </header>
+
+        <main class="container main-content">
+
+            <section class="card">
+                <p class="lead">
+                    Нічне небо змінюється щогодини й щосезону: одні сузір'я ховаються за горизонтом,
+                    інші підіймаються у зеніт, а місячний цикл і темрява місцевості визначають, наскільки
+                    глибоко ми можемо зазирнути у Всесвіт. Якщо ти відкриваєш цей сайт просто під зоряним небом -
+                    увімкни
+                    <strong class="accent-text">«Нічну тему»</strong> у меню, щоб зберегти адаптацію очей до темряви.
+                </p>
+            </section>
+
+            <section id="moon" class="card">
+                <h2 class="card-title">Місячний календар та фази</h2>
+                <p class="card-desc">
+                    Обери фазу Місяця, щоб дізнатися рівень засвічення неба та найкращий час для спостережень:
+                </p>
+
+                <div class="moon-widget">
+                    <input type="radio" name="moon-phase" id="p1">
+                    <input type="radio" name="moon-phase" id="p2">
+                    <input type="radio" name="moon-phase" id="p3" checked>
+                    <input type="radio" name="moon-phase" id="p4">
+                    <input type="radio" name="moon-phase" id="p5">
+                    <input type="radio" name="moon-phase" id="p6">
+                    <input type="radio" name="moon-phase" id="p7">
+                    <input type="radio" name="moon-phase" id="p8">
+
+                    <div class="moon-controls">
+                        <label for="p1">🌑 Молодик</label>
+                        <label for="p2">🌒 Молодий серп</label>
+                        <label for="p3">🌓 Перша чверть</label>
+                        <label for="p4">🌔 Зростаючий</label>
+                        <label for="p5">🌕 Повня</label>
+                        <label for="p6">🌖 Спадний</label>
+                        <label for="p7">🌗 Остання чверть</label>
+                        <label for="p8">🌘 Старий серп</label>
+                    </div>
+
+                    <div class="moon-panels">
+                        <div class="moon-panel mp-1">
+                            <div class="moon-disc md-new"></div>
+                            <div class="moon-text">
+                                <h3>Молодик • Освітленість 0%</h3>
+                                <p>Місяць перебуває на одній лінії із Сонцем і не освітлює небосхил. Ідеальна ніч для
+                                    спостереження за Чумацьким Шляхом, галактиками та слабкими метеорами.</p>
+                            </div>
+                        </div>
+                        <div class="moon-panel mp-2">
+                            <div class="moon-disc md-wax-cr"></div>
+                            <div class="moon-text">
+                                <h3>Молодий серп • Освітленість ~18%</h3>
+                                <p>З'являється низько на заході одразу після заходу Сонця. Темний бік диска часто м'яко
+                                    підсвічується «попелястим світлом» - сонячним світлом, відбитим від Землі.</p>
+                            </div>
+                        </div>
+                        <div class="moon-panel mp-3">
+                            <div class="moon-disc md-first-q"></div>
+                            <div class="moon-text">
+                                <h3>Перша чверть • Освітленість ~50%</h3>
+                                <p>Права половина диска освітлена, Місяць добре видно ввечері. Найкращий момент для
+                                    розглядання рельєфу: уздовж лінії тіні кратери й гірські хребти виглядають
+                                    найоб'ємніше.</p>
+                            </div>
+                        </div>
+                        <div class="moon-panel mp-4">
+                            <div class="moon-disc md-wax-gb"></div>
+                            <div class="moon-text">
+                                <h3>Зростаючий Місяць • Освітленість ~80%</h3>
+                                <p>Сходить у другій половині дня й світить більшу частину ночі. Тьмяні туманності
+                                    губляться у місячному сяйві, зате чудово видно темні базальтові «моря».</p>
+                            </div>
+                        </div>
+                        <div class="moon-panel mp-5">
+                            <div class="moon-disc md-full"></div>
+                            <div class="moon-text">
+                                <h3>Повня • Освітленість 100%</h3>
+                                <p>Диск повністю освітлений від заходу до світанку. Висока яскравість заважає бачити
+                                    слабкі зорі, проте можна детально роздивитися світлі промені навколо великих
+                                    кратерів.</p>
+                            </div>
+                        </div>
+                        <div class="moon-panel mp-6">
+                            <div class="moon-disc md-wan-gb"></div>
+                            <div class="moon-text">
+                                <h3>Спадний Місяць • Освітленість ~75%</h3>
+                                <p>Тінь починає насуватися з правого краю. Місяць з'являється пізніше ввечері, залишаючи
+                                    кілька абсолютно темних годин після настання сутінків.</p>
+                            </div>
+                        </div>
+                        <div class="moon-panel mp-7">
+                            <div class="moon-disc md-last-q"></div>
+                            <div class="moon-text">
+                                <h3>Остання чверть • Освітленість ~50%</h3>
+                                <p>Освітлена ліва половина диска. Сходить приблизно опівночі й високо тримається на
+                                    ранковому небі - вечірні години повністю відкриті для глибокого космосу.</p>
+                            </div>
+                        </div>
+                        <div class="moon-panel mp-8">
+                            <div class="moon-disc md-wan-cr"></div>
+                            <div class="moon-text">
+                                <h3>Старий серп • Освітленість ~15%</h3>
+                                <p>Тонкий серп у формі літери «С» виблискує на сході перед самим світанком. Уся ніч
+                                    темна й сприятлива для астрофотографії.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="seasons" class="card">
+                <h2 class="card-title">Зоряне небо за порами року</h2>
+                <p class="card-desc">
+                    Перемикай сезони, щоб побачити ключові орієнтири, сузір'я та цікаві об'єкти далекого космосу:
+                </p>
+
+                <div class="season-widget">
+                    <input type="radio" name="season" id="s-winter" checked>
+                    <input type="radio" name="season" id="s-spring">
+                    <input type="radio" name="season" id="s-summer">
+                    <input type="radio" name="season" id="s-autumn">
+
+                    <div class="season-tabs">
+                        <label for="s-winter">❄️ Зима</label>
+                        <label for="s-spring">🌱 Весна</label>
+                        <label for="s-summer">☀️ Літо</label>
+                        <label for="s-autumn">🍂 Осінь</label>
+                    </div>
+
+                    <div class="season-panels">
+                        <div class="season-panel sp-winter">
+                            <h3>Зимова панорама</h3>
+                            <ul class="info-list">
+                                <li><strong class="accent-text">Орієнтир сезону:</strong> Пояс Оріона - три рівні зорі в
+                                    ряд, що легко впізнати на південному небі.</li>
+                                <li><strong class="accent-text">Сузір'я вечора:</strong> Оріон, Телець, Близнюки,
+                                    Візничий та Великий Пес.</li>
+                                <li><strong class="accent-text">Що шукати в бінокль:</strong> Туманність Оріона (M42)
+                                    під Поясом і блакитне зоряне скупчення Плеяди у Тельці.</li>
+                            </ul>
+                        </div>
+
+                        <div class="season-panel sp-spring">
+                            <h3>Весняна панорама</h3>
+                            <ul class="info-list">
+                                <li><strong class="accent-text">Орієнтир сезону:</strong> Ківш Великої Ведмедиці
+                                    піднімається високо над головою і вказує дугою ручки на сузір'я Волопаса та Діви.
+                                </li>
+                                <li><strong class="accent-text">Сузір'я вечора:</strong> Лев, Велика Ведмедиця, Волопас,
+                                    Діва та Гончі Пси.</li>
+                                <li><strong class="accent-text">Що шукати в бінокль:</strong> Розсіяне скупчення Ясла
+                                    (M44) у сузір'ї Рака та «царство галактик» у напрямку Діви.</li>
+                            </ul>
+                        </div>
+
+                        <div class="season-panel sp-summer">
+                            <h3>Літня панорама</h3>
+                            <ul class="info-list">
+                                <li><strong class="accent-text">Орієнтир сезону:</strong> Літній трикутник високо в
+                                    зеніті, крізь який простягається срібляста арка Чумацького Шляху.</li>
+                                <li><strong class="accent-text">Сузір'я вечора:</strong> Лебідь, Ліра, Орел, Геркулес,
+                                    Скорпіон і Стрілець.</li>
+                                <li><strong class="accent-text">Що шукати в бінокль:</strong> Щільне кульове скупчення
+                                    M13 у Геркулесі та яскраві зоряні хмари в напрямку центру Галактики (Стрілець).</li>
+                            </ul>
+                        </div>
+
+                        <div class="season-panel sp-autumn">
+                            <h3>Осіння панорама</h3>
+                            <ul class="info-list">
+                                <li><strong class="accent-text">Орієнтир сезону:</strong> Чітка літера «W» Кассіопеї над
+                                    головою та Великий квадрат Пегаса на півдні.</li>
+                                <li><strong class="accent-text">Сузір'я вечора:</strong> Кассіопея, Пегас, Андромеда,
+                                    Персей і Трикутник.</li>
+                                <li><strong class="accent-text">Що шукати в бінокль:</strong> Галактику Андромеди (M31)
+                                    за 2,5 млн світлових років і Подвійне скупчення Персея.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="pollution" class="card">
+                <h2 class="card-title">Рівні світлового забруднення (Шкала Бортля)</h2>
+                <p class="card-desc">
+                    Шкала Бортля оцінює якість нічного неба від 1 (абсолютно темні заповідні зони) до 9 (яскраво
+                    освітлений центр мегаполіса):
+                </p>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Клас</th>
+                                <th>Місцевість</th>
+                                <th>Чумацький Шлях</th>
+                                <th>Що видно неозброєним оком</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="bortle-badge b-1">Клас 1</span></td>
+                                <td><strong>Ідеально темне небо</strong><br><small>Високогір'я, віддалені
+                                        пустелі</small></td>
+                                <td>Сліпуче яскравий, відкидає ледь помітні тіні</td>
+                                <td>Понад 3 000 зір, зодіакальне світло, галактики M31 та M33</td>
+                            </tr>
+                            <tr>
+                                <td><span class="bortle-badge b-2">Клас 2-3</span></td>
+                                <td><strong>Сільське небо</strong><br><small>Карпати, віддалені села</small></td>
+                                <td>Чітка структура, добре видно темні пилові смуги</td>
+                                <td>2 000-2 500 зір, Галактика Андромеди, Плеяди, туманність Оріона</td>
+                            </tr>
+                            <tr>
+                                <td><span class="bortle-badge b-4">Клас 4</span></td>
+                                <td><strong>Перехідна зона</strong><br><small>Села й дачі за 25-40 км від міст</small>
+                                </td>
+                                <td>Помітний над горизонтом і виразний у зеніті</td>
+                                <td>1 000-1 500 зір, легкі куполи міського світла біля обрію</td>
+                            </tr>
+                            <tr>
+                                <td><span class="bortle-badge b-5">Клас 5-6</span></td>
+                                <td><strong>Передмістя</strong><br><small>Невеликі міста та околиці</small></td>
+                                <td>Тьмяна смуга, помітна лише високо над головою</td>
+                                <td>300-600 зір, усі головні сузір'я та найяскравіші скупчення</td>
+                            </tr>
+                            <tr>
+                                <td><span class="bortle-badge b-7">Клас 7</span></td>
+                                <td><strong>Міська межа</strong><br><small>Спальні райони великого міста</small></td>
+                                <td>Практично невидимий</td>
+                                <td>100-250 зір, небо має помітний сірувато-помаранчевий відтінок</td>
+                            </tr>
+                            <tr>
+                                <td><span class="bortle-badge b-8">Клас 8-9</span></td>
+                                <td><strong>Центр мегаполіса</strong><br><small>Щільна вулична ілюмінація</small></td>
+                                <td>Невидимий</td>
+                                <td>Лише Місяць, яскраві планети та ~30-50 найяскравіших зір</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="stellarium" class="card">
+                <div class="stellarium-header">
+                    <div>
+                        <h2 class="card-title">Інтерактивна карта неба</h2>
+                        <p class="card-desc">
+                            Обертай небосхил мишкою, наближай об'єкти коліщатком та перевіряй, що прямо зараз над твоїм
+                            містом.
+                        </p>
+                    </div>
+                    <a href="https://stellarium-web.org/" target="_blank" rel="noopener" class="open-ext">
+                        На весь екран ↗
+                    </a>
+                </div>
+
+                <div class="stellarium-frame">
+                    <iframe src="https://stellarium-web.org/" title="Інтерактивний планетарій Stellarium Web"
+                        allow="geolocation; fullscreen" loading="lazy">
+                    </iframe>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="site-footer">
+            <div class="container footer-grid">
+                <div class="footer-col">
+                    <a href="#top" class="footer-brand">✦ Skygazer</a>
+                    <p class="footer-slogan">Там, де згасає земне світло, починається безмежність.</p>
+                    <p class="footer-text">
+                        Освітній довідник для любителів астрономії: місячні фази, сезонні орієнтири,
+                        шкала світлового забруднення та жива карта небосхилу.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Розділи</h4>
+                    <ul class="footer-links">
+                        <li><a href="#moon">Фази Місяця</a></li>
+                        <li><a href="#seasons">Небо за сезонами</a></li>
+                        <li><a href="#pollution">Світлове забруднення</a></li>
+                        <li><a href="#stellarium">Карта Stellarium</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Корисні ресурси</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://stellarium-web.org/" target="_blank" rel="noopener">Stellarium Web ↗</a>
+                        </li>
+                        <li><a href="https://www.lightpollutionmap.info/" target="_blank" rel="noopener">Карта
+                                світлового забруднення ↗</a></li>
+                        <li><a href="https://www.heavens-above.com/" target="_blank" rel="noopener">Прольоти МКС
+                                (Heavens-Above) ↗</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="container footer-bottom-inner">
+                    <span>© 2026 Skygazer</span>
+                    <a href="#top" class="back-top">Нагору ↑</a>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+</body>
+
+</html>
